@@ -1,0 +1,248 @@
+/* File: style.css (Versi Final "Darker Shade of O" dengan Menu) */
+
+/* Komentar: Mendefinisikan variabel global dengan palet warna baru yang terinspirasi dari parfum. */
+:root {
+    --bg-dark-ruby: #1b1f2f;   /* Navy sangat gelap, elegan dan modern */
+    --content-bg: #2a3145;     /* Biru keabu lebih terang untuk kontras */
+    --accent-gold: #d4af37;    /* Gold klasik mewah */
+    --text-light: #f4f1eb;     /* Putih tulang agar tidak terlalu keras */
+    --text-dark: #1b1f2f;      /* Sama dengan background gelap */
+    --border-color: rgba(212, 175, 55, 0.3); /* Gold transparan */
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Lato', sans-serif;
+}
+
+/* Komentar: Mengatur ulang style dasar. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= PERUBAHAN PENTING DI SINI ================= */
+/* Komentar: Mengaktifkan scroll yang mulus saat link menu di-klik. */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Komentar: Mengatur latar body dengan nuansa merah gelap dan gradien halus untuk memberi tekstur. */
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-dark-ruby);
+    background-image: radial-gradient(circle at 80% 20%, rgba(150, 20, 20, 0.2), transparent 70%);
+    color: var(--text-light);
+    line-height: 1.7;
+    /* Menghapus padding agar menu bisa menempel sempurna di tepi atas */
+}
+
+/* Komentar: Mengatur gaya header. Padding atas dikurangi karena sudah ada menu. */
+header {
+    text-align: center;
+    padding: 20px 20px 40px 20px;
+}
+
+header h1 {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    line-height: 1.2;
+    color: var(--text-light);
+    opacity: 0.9;
+}
+
+header h1 span {
+    font-size: 4rem;
+    color: var(--accent-gold);
+    display: block;
+}
+
+header .subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    opacity: 0.7;
+    margin-top: 10px;
+}
+
+/* Komentar: Kontainer utama, tidak ada perubahan di sini. */
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--content-bg);
+    border-radius: 25px;
+    padding: 15px 30px 30px 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    border: 1px solid rgba(42, 10, 10, 0.8);
+}
+
+/* Komentar: Style section tidak berubah. */
+section {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+section:not(:last-child) {
+    border-bottom: 1px solid var(--border-color);
+}
+
+section h2 {
+    font-family: var(--font-serif);
+    color: var(--accent-gold);
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Komentar: Gaya untuk elemen media tidak berubah. */
+img, video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-top: 15px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    border: 2px solid var(--border-color);
+
+    /* tambahan baru */
+    width: 90%; /* biar gambar lebih besar dari default */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4); /* bayangan elegan */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+img:hover, video:hover {
+    transform: scale(1.05); /* efek zoom halus saat hover */
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5); /* shadow lebih kuat pas hover */
+}
+
+audio {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Komentar: Gaya untuk Tabel tidak berubah. */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+thead th {
+    font-family: var(--font-serif);
+    color: var(--accent-gold);
+    font-size: 1.1rem;
+}
+
+/* Komentar: Gaya untuk Daftar List tidak berubah. */
+ol {
+    padding-left: 25px;
+}
+
+ol li {
+    margin-bottom: 8px;
+}
+
+/* Komentar: Gaya untuk Form tidak berubah. */
+form {
+    margin-top: 20px;
+}
+
+label {
+    font-weight: 700;
+    color: var(--text-light);
+    opacity: 0.9;
+}
+
+input[type="text"], input[type="email"], textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    background-color: var(--bg-dark-ruby);
+    border: 1px solid var(--content-bg);
+    border-radius: 5px;
+    color: var(--text-light);
+    font-family: var(--font-sans);
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+    outline: none;
+    border: 1px solid var(--accent-gold);
+    box-shadow: 0 0 10px rgba(200, 168, 73, 0.3);
+}
+
+input[type="submit"] {
+    background-color: var(--accent-gold);
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+input[type="submit"]:hover {
+    background-color: #dcb85f;
+}
+
+/* Komentar: Gaya untuk footer tidak berubah. */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-light);
+    opacity: 0.6;
+}
+
+/* ========================================================== */
+/* == BAGIAN BARU: KODE CSS UNTUK MENU NAVIGASI DITAMBAHKAN == */
+/* ========================================================== */
+
+/* Komentar: Gaya untuk kontainer menu <nav>.
+   'position: sticky' membuatnya menempel di atas. 'top: 0' menempatkannya di paling atas.
+   'z-index: 1000' memastikan menu selalu di atas konten lain. */
+.menu-nav {
+    position: sticky;
+    top: 0;
+    background-color: rgba(42, 10, 10, 0.8); /* Warna merah gelap semi-transparan dari tema */
+    backdrop-filter: blur(10px); /* Efek blur pada latar di belakang menu */
+    padding: 10px 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    width: 100%; /* Memastikan menu membentang selebar layar */
+}
+
+/* Komentar: Gaya untuk daftar <ul> di dalam menu.
+   'display: flex' membuat item menu berbaris horizontal.
+   'justify-content: center' menempatkan item di tengah. */
+.menu-nav ul {
+    list-style: none; /* Menghilangkan simbol bullet point */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Agar menu bisa turun baris jika tidak cukup di layar kecil */
+}
+
+/* Komentar: Gaya untuk setiap link <a> di dalam menu. */
+.menu-nav a {
+    color: var(--text-light);
+    text-decoration: none; /* Menghilangkan garis bawah */
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Komentar: Gaya saat kursor mouse berada di atas link (:hover).
+   Warna latar dan teks berubah menjadi warna emas. */
+.menu-nav a:hover {
+    background-color: var(--accent-gold);
+    color: var(--text-dark);
+}
